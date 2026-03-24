@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "uwu_client",
+  "version": "${version}",
+  "name": "UwU Client",
+  "description": "",
+  "authors": [],
+  "contact": {},
+  "license": "All-Rights-Reserved",
+  "icon": "assets/uwu_client/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "fabric-datagen": [
+      "xyz.cottageindustries.uwu_client.client.Uwu_clientDataGenerator"
+    ],
+    "client": [
+      "xyz.cottageindustries.uwu_client.client.Uwu_clientClient"
+    ],
+    "main": [
+      "xyz.cottageindustries.uwu_client.Uwu_client"
+    ]
+  },
+  "mixins": [
+    "uwu_client.mixins.json",
+    {
+      "config": "uwu_client.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric-language-kotlin": ">=${kotlin_loader_version}",
+    "fabric-api": "*",
+    "minecraft": "${minecraft_version}"
+  }
+}
